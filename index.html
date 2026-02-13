@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد حب سعيد يا صديقتي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(145deg, #fce4e4 0%, #ffe9e9 50%, #ffd9d9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* خلفية متحركة بقلوب صغيرة */
+        body::before {
+            content: "❤️";
+            font-size: 24px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        body::after {
+            content: "❤️";
+            font-size: 36px;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.1;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -8px rgba(255, 107, 107, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* معرض الصور */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 30px -5px rgba(255, 107, 107, 0.4);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item::after {
+            content: "❤️";
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        
+        /* تصميم الوردة */
+        .rose-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .rose {
+            font-size: 80px;
+            animation: pulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 10px 15px rgba(255, 77, 77, 0.4));
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* القلب المتوهج */
+        .glowing-heart {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .heart-emoji {
+            font-size: 60px;
+            animation: glow 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+        
+        @keyframes glow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 5px #ff4d4d);
+                transform: scale(1);
+            }
+            50% { 
+                filter: drop-shadow(0 0 25px #ff1a1a);
+                transform: scale(1.2);
+            }
+        }
+        
+        /* الرسالة */
+        .message {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            padding: 35px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 182, 182, 0.3);
+            box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.8);
+        }
+        
+        .message h2 {
+            font-size: 28px;
+            color: #b13e3e;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+            position: relative;
+        }
+        
+        .message h2::before,
+        .message h2::after {
+            content: "🌸";
+            font-size: 24px;
+            margin: 0 10px;
+            opacity: 0.7;
+        }
+        
+        .message p {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #4a2a2a;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+        
+        .message .quote {
+            font-size: 22px;
+            color: #c45d5d;
+            font-weight: 600;
+            text-align: center;
+            margin: 25px 0;
+            padding: 15px;
+            background: rgba(255, 230, 230, 0.5);
+            border-radius: 50px;
+            border-right: 4px solid #ff8a8a;
+        }
+        
+        .signature {
+            text-align: left;
+            font-size: 24px;
+            color: #b13e3e;
+            font-weight: 600;
+            margin-top: 30px;
+            position: relative;
+            padding-top: 20px;
+            border-top: 2px dashed #ffb6b6;
+        }
+        
+        .signature span {
+            font-size: 18px;
+            color: #7a4c4c;
+            display: block;
+            font-weight: 300;
+        }
+        
+        /* بطاقة الصداقة */
+        .friendship-card {
+            background: linear-gradient(135deg, #ffd6d6, #ffe0e0);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #ffc1c1;
+        }
+        
+        .friendship-emoji {
+            font-size: 50px;
+            background: white;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 10px 15px -5px #ffa5a5;
+        }
+        
+        .friendship-text {
+            flex: 1;
+        }
+        
+        .friendship-text p {
+            font-size: 16px;
+            color: #5e3a3a;
+        }
+        
+        .date {
+            text-align: center;
+            margin-top: 30px;
+            color: #a16868;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+        
+        /* أزرار تفاعلية */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            color: #b13e3e;
+            border: 1px solid #ffb6b6;
+        }
+        
+        .btn:hover {
+            background: #ffb6b6;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -5px #ff8a8a;
+        }
+        
+        /* تصاميم استجابة */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .message h2 {
+                font-size: 22px;
+            }
+            
+            .message p {
+                font-size: 16px;
+            }
+            
+            .friendship-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        /* قلوب متحركة في الخلفية */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .floating-hearts span {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 107, 107, 0.2);
+            animation: floatHeart 8s linear infinite;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- قلوب متحركة في الخلفية -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <!-- عنوان الصفحة -->
+        <div class="glowing-heart">
+            <span class="heart-emoji">❤️</span>
+        </div>
+        
+        <!-- معرض الصور -->
+        <div class="gallery">
+            <!-- صورة وردة حمراء -->
+            <div class="gallery-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23ff6b6b'/%3E%3Cpath d='M30 40 Q50 20 70 40 Q65 60 50 70 Q35 60 30 40' fill='%23ff4757'/%3E%3C/svg%3E" alt="وردة حمراء">
+            </div>
+            
+            <!-- صورة فنجان قهوة -->
+            <div class="gallery-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='35' y='30' width='40' height='45' rx='10' fill='%23d4a373'/%3E%3Cpath d='M70 45 L85 45 L85 60 L70 60' fill='%23b5835a'/%3E%3Ccircle cx='45' cy='65' r='3' fill='%238b5a2b'/%3E%3C/svg%3E" alt="فنجان قهوة">
+            </div>
+            
+            <!-- صورة ظلال شخصين -->
+            <div class="gallery-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='35' cy='50' r='15' fill='%236b7057'/%3E%3Ccircle cx='65' cy='50' r='15' fill='%236b7057'/%3E%3C/svg%3E" alt="شخصين">
+            </div>
+        </div>
+        
+        <!-- وردة متحركة -->
+        <div class="rose-container">
+            <div class="rose">🌹</div>
+        </div>
+        
+        <!-- الرسالة الرئيسية -->
+        <div class="message">
+            <h2>إلى من تجعل الأيام العادية استثنائية...</h2>
+            
+            <p>كل عام وأنتِ نبض الحياة الذي يمنح التفاصيل معناها. في عيد الحب هذا، لا أجد كلمات توفيكِ حقك، فأنتِ لستِ مجرد صديقة، بل قطعة من الروح تسكن القلب قبل الذاكرة.</p>
+            
+            <div class="quote">
+                "شكراً لكونكِ الملاذ الآمن، والضحكة التي لا تشبهها ضحكة"
+            </div>
+            
+            <p>والتفاصيل الصغيرة التي تصنع فرقاً كبيراً في عالمي.</p>
+            
+            <p style="font-size: 24px; text-align: center; margin: 20px 0;">💝</p>
+            
+            <p style="text-align: center; font-size: 20px; font-weight: 600;">عيد حب سعيد يا أجمل هدية من القدر.</p>
+            
+            <div class="signature">
+                <span>معكِ دائماً،</span>
+            </div>
+        </div>
+        
+        <!-- بطاقة الصداقة -->
+        <div class="friendship-card">
+            <div class="friendship-emoji">
+                👯‍♀️
+            </div>
+            <div class="friendship-text">
+                <p style="font-weight: 600; margin-bottom: 5px;">أفضل صديقة للأبد</p>
+                <p>لا تكتمل الحياة بدون وجودك فيها. أنتِ الأخت التي لم تلدها أمي.</p>
+            </div>
+        </div>
+        
+        <!-- التاريخ -->
+        <div class="date">
+            <span>💕 14 فبراير 2026 💕</span>
+        </div>
+        
+        <!-- أزرار تفاعلية -->
+        <div class="actions">
+            <button class="btn" onclick="showSurprise()">
+                <span>🎁</span> اضغطي لمفاجأة
+            </button>
+            <button class="btn" onclick="playHeartAnimation()">
+                <span>💫</span> أرسلي حب
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // إنشاء قلوب متحركة في الخلفية
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('span');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        
+        // مفاجأة عند الضغط على الزر
+        function showSurprise() {
+            const surprise = document.createElement('div');
+            surprise.style.position = 'fixed';
+            surprise.style.top = '50%';
+            surprise.style.left = '50%';
+            surprise.style.transform = 'translate(-50%, -50%)';
+            surprise.style.background = 'white';
+            surprise.style.padding = '30px';
+            surprise.style.borderRadius = '20px';
+            surprise.style.boxShadow = '0 20px 40px rgba(0,0,0,0.2)';
+            surprise.style.zIndex = '1000';
+            surprise.style.textAlign = 'center';
+            surprise.style.animation = 'pulse 0.5s';
+            surprise.innerHTML = '🌸 أنتِ أجمل ما في الحياة يا صديقتي 🌸';
+            
+            document.body.appendChild(surprise);
+            
+            setTimeout(() => {
+                surprise.remove();
+            }, 3000);
+        }
+        
+        // تأثير إرسال حب
+        function playHeartAnimation() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.bottom = '0';
+                    heart.style.fontSize = '30px';
+                    heart.style.animation = 'floatHeart 3s linear forwards';
+                    heart.style.zIndex = '999';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }, i * 200);
+            }
+        }
+        
+        // تشغيل القلوب المتحركة عند تحميل الصفحة
+        window.onload = function() {
+            createFloatingHearts();
+        };
+    </script>
+</body>
+</html>
